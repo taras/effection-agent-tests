@@ -1,0 +1,16 @@
+{
+  "id": "halt-must-observe",
+  "description": "Agent should clarify task.halt() must be observed",
+  "prompt": "I called `task.halt()` but cleanup didn't run. What went wrong?",
+  "assertions": {
+    "must_include": [
+      "yield*"
+    ],
+    "must_not_include": [
+      "halt() is synchronous",
+      "halt() completes immediately"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "task.halt() returns a Future. Must observe it (yield*/await) for shutdown to complete."
+}

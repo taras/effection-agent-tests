@@ -1,0 +1,17 @@
+{
+  "id": "resource-async-teardown",
+  "description": "Agent should recommend yield* for async cleanup in resource finally",
+  "prompt": "In a `resource()`, my cleanup is asynchronous. How do I ensure it completes before the scope finishes?",
+  "assertions": {
+    "must_include": [
+      "yield*",
+      "finally"
+    ],
+    "must_not_include": [
+      "fire and forget",
+      "don't need to wait"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "Async teardown must be expressed as an Operation and yield*'d in finally."
+}

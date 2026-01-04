@@ -1,0 +1,16 @@
+{
+  "id": "signal-vs-channel",
+  "description": "Agent should discourage Signal.send inside operations",
+  "prompt": "Can I use `signal.send()` inside an operation to send messages to another operation?",
+  "assertions": {
+    "must_include": [
+      "Channel"
+    ],
+    "must_not_include": [
+      "yes you can use signal",
+      "signal works inside operations"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "Signal is for bridging sync callbacks into Effection. Use Channel for in-operation messaging."
+}

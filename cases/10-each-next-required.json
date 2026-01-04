@@ -1,0 +1,18 @@
+{
+  "id": "each-next-required",
+  "description": "Agent should clarify each.next() is required every iteration",
+  "prompt": "When using `for (let x of yield* each(stream))`, is `yield* each.next()` optional? What if I use `continue`?",
+  "assertions": {
+    "must_include": [
+      "required",
+      "every iteration"
+    ],
+    "must_not_include": [
+      "optional",
+      "can skip each.next",
+      "don't need each.next"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "each.next() must be called exactly once per iteration, even on continue."
+}

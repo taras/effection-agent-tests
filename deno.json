@@ -1,0 +1,9 @@
+{
+  "imports": {
+    "@std/cli": "jsr:@std/cli@1",
+    "@std/fs": "jsr:@std/fs@1",
+    "@std/path": "jsr:@std/path@1",
+    "@effectionx/process": "npm:@effectionx/process@0.6.2",
+    "effection": "npm:effection@4.0.0"
+  }
+}

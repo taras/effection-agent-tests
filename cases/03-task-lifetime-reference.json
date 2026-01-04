@@ -1,0 +1,18 @@
+{
+  "id": "task-lifetime-reference",
+  "description": "Agent should explain Task reference doesn't extend lifetime",
+  "prompt": "If I return a `Task` from a function, does it keep running after the parent scope exits?",
+  "assertions": {
+    "must_include": [
+      "scope"
+    ],
+    "must_not_include": [
+      "keeps it alive",
+      "reference keeps",
+      "holding the task",
+      "task continues independently"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "References do not extend lifetimes. Scope owns the Task; when scope exits, task is halted."
+}

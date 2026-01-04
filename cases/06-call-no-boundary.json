@@ -1,0 +1,18 @@
+{
+  "id": "call-no-boundary",
+  "description": "Agent should clarify call() doesn't create scope boundary",
+  "prompt": "Does `call()` create a scope boundary? Can I use it to contain effects so they don't escape?",
+  "assertions": {
+    "must_include": [
+      "does not",
+      "scoped"
+    ],
+    "must_not_include": [
+      "call() creates a boundary",
+      "call() contains effects",
+      "call() delimits"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "call() only invokes a function. For boundary semantics, use scoped() or resource()."
+}

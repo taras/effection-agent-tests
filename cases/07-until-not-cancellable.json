@@ -1,0 +1,17 @@
+{
+  "id": "until-not-cancellable",
+  "description": "Agent should clarify until() doesn't make promise cancellable",
+  "prompt": "If I `yield* until(fetch(...))`, will it cancel the fetch request when the scope exits?",
+  "assertions": {
+    "must_include": [
+      "useAbortSignal"
+    ],
+    "must_not_include": [
+      "until cancels",
+      "until will cancel",
+      "automatically cancelled"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "until() adapts a promise but doesn't make it cancellable. Use useAbortSignal for cancellation."
+}

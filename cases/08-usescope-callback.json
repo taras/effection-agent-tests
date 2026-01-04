@@ -1,0 +1,17 @@
+{
+  "id": "usescope-callback",
+  "description": "Agent should recommend useScope + scope.run for callback re-entry",
+  "prompt": "From a plain JavaScript callback (e.g., an event listener), how do I start Effection work?",
+  "assertions": {
+    "must_include": [
+      "useScope",
+      "scope.run"
+    ],
+    "must_not_include": [
+      "run() from callback",
+      "createScope in callback"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "Capture scope with useScope(), then call scope.run(() => op) from the callback."
+}

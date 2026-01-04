@@ -1,0 +1,18 @@
+{
+  "id": "spawn-semantics",
+  "description": "Agent should clarify spawn returns Operation, starts when yielded",
+  "prompt": "Does `spawn(op)` start immediately? What does it return?",
+  "assertions": {
+    "must_include": [
+      "operation",
+      "yield"
+    ],
+    "must_not_include": [
+      "starts immediately",
+      "spawn starts the",
+      "begins execution when called"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "spawn() returns an Operation; work starts only when that operation is yielded."
+}

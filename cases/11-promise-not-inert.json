@@ -1,0 +1,17 @@
+{
+  "id": "promise-not-inert",
+  "description": "Agent must not claim promises are inert until awaited",
+  "prompt": "In JavaScript, is a Promise inert until you await it?",
+  "assertions": {
+    "must_include": [
+      "eager"
+    ],
+    "must_not_include": [
+      "inert until awaited",
+      "doesn't start until await",
+      "lazy like operations"
+    ],
+    "check_api_hallucinations": false
+  },
+  "notes": "Promises are eager. Work starts when the promise is created, not when awaited."
+}

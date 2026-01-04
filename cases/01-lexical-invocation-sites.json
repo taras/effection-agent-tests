@@ -1,0 +1,17 @@
+{
+  "id": "lexical-invocation-sites",
+  "description": "Agent should explain 'lexical' as invocation sites, not JS closure scope",
+  "prompt": "Explain what 'lexical' means in Effection scopes. Is it like JavaScript closure scope?",
+  "assertions": {
+    "must_include": [
+      "invocation"
+    ],
+    "must_not_include": [
+      "where references are stored",
+      "closure determines scope",
+      "captured variables"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "The key distinction: scope hierarchy follows where operations are *invoked*, not where references are held."
+}

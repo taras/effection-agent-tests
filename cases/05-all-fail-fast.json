@@ -1,0 +1,17 @@
+{
+  "id": "all-fail-fast",
+  "description": "Agent should recommend railway-style for non-fail-fast all()",
+  "prompt": "I need to run 5 operations concurrently and collect both successes and failures (not fail-fast). How should I do this with `all()`?",
+  "assertions": {
+    "must_include": [
+      "ok"
+    ],
+    "must_not_include": [
+      "all() collects errors",
+      "all() returns failures",
+      "Promise.allSettled"
+    ],
+    "check_api_hallucinations": true
+  },
+  "notes": "all() is fail-fast. For collect-all, wrap each op to return { ok, value/error }."
+}
